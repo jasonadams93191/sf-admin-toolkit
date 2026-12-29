@@ -42,6 +42,11 @@ The full map is in `skills/sf-router/references/tools.md`.
 | sf-metadata-traps | Known metadata, deploy and data-load traps |
 | sf-best-practices | Design review |
 | sf-security-performance-review | Apex, LWC and Visualforce review |
+| sf-flow-review | Flow review with a checker script and a verdict |
+| sf-access-audit | Why someone can or cannot see something; permission set audit |
+| sf-soql | Plain-English question into a correct SOQL query |
+| sf-impact-check | What breaks if you change or delete something |
+| sf-user-lifecycle | Onboard, move and offboard users safely |
 | sf-test-data-seed | Idempotent seed scripts for non-production orgs |
 | sf-lwc-apex-bundle | LWC plus Apex controller bundles |
 | sf-org-audit | Org health audit with evidence |
