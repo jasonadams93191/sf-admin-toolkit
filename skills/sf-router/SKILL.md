@@ -34,6 +34,7 @@ Read this first on any task that touches a Salesforce org, SFDX source, a deploy
 | Generate or refresh a repo CLAUDE.md from the org | sf-org-context |
 | Hostile-reader review of any deliverable | sf-critic |
 | CaseCloud (advpm__) data model, help-site lookups, integrations, org anti-patterns | sf-casecloud |
+| Find what skills you need from your own work, any domain; improve existing skills | skill-harvest |
 
 ## Pipeline
 

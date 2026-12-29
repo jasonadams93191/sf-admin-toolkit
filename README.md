@@ -46,6 +46,7 @@ The full map is in `skills/sf-router/references/tools.md`.
 | sf-org-context | Repo CLAUDE.md from the org |
 | sf-critic | Hostile-reader review of any deliverable |
 | sf-casecloud | CaseCloud data model, help-site lookups, integrations and anti-patterns |
+| skill-harvest | Reads your own folders, repos and chats to find what you keep doing (any domain) and drafts the skills you need |
 
 Describe the task and Claude picks the skill from its description, or say "use sf-router to plan this change".
 
