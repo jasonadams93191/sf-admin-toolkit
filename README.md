@@ -1,0 +1,54 @@
+# sf-admin-toolkit
+
+A Claude Code plugin of skills for Salesforce admins and developers. It covers org safety rules, solution design, building SFDX source, validate-first deploys, proving a deploy worked, fixing defects with a reproduction, known metadata traps, security and performance review, test data seeds, LWC plus Apex bundles, org audits and generating a repo `CLAUDE.md` from an org.
+
+Private: shared for personal use. Please do not redistribute.
+
+## Install
+
+In Claude Code:
+
+```text
+/plugin marketplace add <owner>/<repo>
+/plugin install sf-admin-toolkit@sf-admin-toolkit
+```
+
+For a private repo, Claude Code must be able to read it with your GitHub sign-in (`gh auth login`). In the Claude desktop app you can also upload a zip of the plugin folder.
+
+## MCP servers it expects
+
+| Server | Needed |
+|---|---|
+| Salesforce hosted MCP (Headless 360: discover, describe, dispatch) | Yes, the main path for org and record work |
+| Local Salesforce DX MCP (`@salesforce/mcp`) and the `sf` CLI | Yes, for retrieve, deploy, tests and code analysis |
+| API Context, Metadata | Optional, for metadata lookups |
+| All Objects | Optional, for direct record CRUD and SOQL |
+
+The full map is in `skills/sf-router/references/tools.md`.
+
+## Skills
+
+| Skill | Use it for |
+|---|---|
+| sf-router | Start here: picks the skill and tools |
+| sf-guardrails | Org classification, production gates, silent failures |
+| sf-design | Requirements into a solution spec |
+| sf-build | Spec into SFDX metadata |
+| sf-deploy | Validate first, deploy, destructive changes, data loads |
+| sf-verify | Prove a deploy worked |
+| sf-fix | Fix a defect with reproduction and proof |
+| sf-metadata-traps | Known metadata, deploy and data-load traps |
+| sf-best-practices | Design review |
+| sf-security-performance-review | Apex, LWC and Visualforce review |
+| sf-test-data-seed | Idempotent seed scripts for non-production orgs |
+| sf-lwc-apex-bundle | LWC plus Apex controller bundles |
+| sf-org-audit | Org health audit with evidence |
+| sf-org-context | Repo CLAUDE.md from the org |
+| sf-critic | Hostile-reader review of any deliverable |
+
+Describe the task and Claude picks the skill from its description, or say "use sf-router to plan this change".
+
+## Notes
+
+- MCP tool names change between server versions. The skills name the tool and give the `sf` CLI equivalent.
+- Nothing in these skills deploys to production without a check-only validate and your typed confirmation naming the org.

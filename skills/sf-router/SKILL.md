@@ -1,0 +1,54 @@
+---
+name: sf-router
+description: Start here for any multi-step Salesforce admin or developer task (design, build, deploy, verify, fix, audit, seed data, LWC work). Picks the right skill and MCP tool, states the route in one line, and applies the safety rules from sf-guardrails before anything touches an org.
+---
+
+# Salesforce task router
+
+Read this first on any task that touches a Salesforce org, SFDX source, a deploy or record data. Skip it for a quick question or a single lookup.
+
+## How to route
+
+1. Say the route in one line before working, for example: `Route: sf-fix -> sf-deploy -> sf-verify (target: <alias>, sandbox)`.
+2. If the task reads or writes an org, load **sf-guardrails** first and classify the org.
+3. Pick the skill from the table below. Chain skills in pipeline order; do not skip validate or verify.
+4. Pick tools from `references/tools.md`. Use the Headless 360 server for org and record work and the local DX server for source, deploy and test work.
+5. Check current Salesforce docs (release notes, the MCP guide tools, or a docs lookup) before answering anything version-, limit- or deprecation-shaped. Do not answer platform questions from memory.
+
+## Skill map
+
+| Task | Skill |
+|---|---|
+| Safety rules, org classification, production gates, silent failures | sf-guardrails |
+| Requirements into a solution spec (objects, fields, flows, permissions) | sf-design |
+| Spec into SFDX metadata source | sf-build |
+| Validate and deploy, destructive changes, data loads | sf-deploy |
+| Prove a deploy worked in the live org | sf-verify |
+| Fix a reported defect with a reproduction and proof | sf-fix |
+| Known metadata, deploy and data-load traps | sf-metadata-traps |
+| Design review: tier check, Flow vs Apex, naming | sf-best-practices |
+| Apex, LWC and Visualforce security and performance review | sf-security-performance-review |
+| Seed realistic test or demo data in a non-production org | sf-test-data-seed |
+| LWC plus Apex controller bundle | sf-lwc-apex-bundle |
+| Org health audit with evidence | sf-org-audit |
+| Generate or refresh a repo CLAUDE.md from the org | sf-org-context |
+| Hostile-reader review of any deliverable | sf-critic |
+
+## Pipeline
+
+```text
+sf-design -> sf-best-practices (review) -> sf-build -> sf-deploy (validate, then deploy) -> sf-verify
+sf-fix reproduces first, then hands its change to sf-deploy and sf-verify.
+sf-critic reviews any document before it goes to someone else.
+```
+
+## Rules that always apply
+
+| Rule | Detail |
+|---|---|
+| Classify before writing | Production, or anything that cannot be classified, gets production rules (sf-guardrails) |
+| Validate first | Every production deploy is a check-only validate with named tests before the real deploy (sf-deploy) |
+| Human confirmation | A production deploy, destructive change or bulk data change waits for the person to type a confirmation naming the target org |
+| Read before write | Retrieve or describe before editing; never write metadata XML from memory |
+| Prove it | "Done" means sf-verify passed in the target org, not that the deploy reported success |
+| No real data in files | Seeds and examples use invented data; never copy record contents into source, docs or chat |

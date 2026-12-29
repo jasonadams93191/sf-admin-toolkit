@@ -1,0 +1,15 @@
+{
+  "name": "sf-admin-toolkit",
+  "owner": { "name": "sf-admin-toolkit" },
+  "description": "Private marketplace for the Salesforce admin toolkit",
+  "plugins": [
+    {
+      "name": "sf-admin-toolkit",
+      "source": "./",
+      "description": "Salesforce admin and developer skills: safety rules, design, build, deploy, verify, fix, review, seed data, audit.",
+      "version": "0.1.0",
+      "category": "development",
+      "tags": ["salesforce"]
+    }
+  ]
+}

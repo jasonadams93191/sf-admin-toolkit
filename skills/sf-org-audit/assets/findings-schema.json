@@ -1,0 +1,136 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Salesforce org audit finding",
+  "description": "One finding from one audit dimension. Counts and percentages only: no record names, field values or personal data.",
+  "type": "object",
+  "required": ["id", "dimension", "title", "severity", "theme", "evidence", "recommendation", "effort", "impact"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Kebab-case slug: dimension plus a short descriptor, e.g. security-modify-all-data.",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "dimension": {
+      "type": "string",
+      "enum": [
+        "security-identity",
+        "sharing-access",
+        "data-model",
+        "data-quality",
+        "automation",
+        "code",
+        "validation-rules",
+        "limits-storage",
+        "user-experience",
+        "users-licences",
+        "integrations-packages",
+        "technical-debt"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "maxLength": 120,
+      "description": "One factual line, with the number where there is one."
+    },
+    "severity": {
+      "type": "string",
+      "enum": ["Critical", "High", "Medium", "Low", "Info", "None", "Unassessed"],
+      "description": "None = check ran and found nothing. Unassessed = check could not run; say why in evidence."
+    },
+    "theme": {
+      "type": "string",
+      "enum": ["Security and Access", "Data Quality", "Automation and Code", "Platform Limits", "User Experience", "Technical Debt"]
+    },
+    "evidence": {
+      "type": "object",
+      "required": ["source", "result"],
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "type": "string",
+          "enum": ["soql", "tooling-soql", "metadata", "cli", "code-analyzer", "manual"],
+          "description": "How the evidence was produced."
+        },
+        "query_or_command": {
+          "type": "string",
+          "description": "The exact query, command or metadata path. Required unless source is manual."
+        },
+        "result": {
+          "type": "string",
+          "description": "What it returned: counts, percentages, or the setting value."
+        },
+        "sample_size": { "type": "integer", "minimum": 0 },
+        "run_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "affected": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Optional. Metadata API names affected (objects, fields, classes, flows). Never record names."
+    },
+    "recommendation": {
+      "type": "string",
+      "description": "Design-level change and why. No Apex or Flow code."
+    },
+    "effort": {
+      "type": "string",
+      "enum": ["Low", "Medium", "High"],
+      "description": "Low under 4 hours, Medium 4 to 16 hours, High over 16 hours."
+    },
+    "impact": {
+      "type": "object",
+      "required": ["level", "reason"],
+      "additionalProperties": false,
+      "properties": {
+        "level": { "type": "string", "enum": ["High", "Medium", "Low"] },
+        "reason": { "type": "string", "description": "One line on why the fix is worth doing." }
+      }
+    },
+    "quick_win": {
+      "type": "boolean",
+      "description": "Set during consolidation: Low effort and Medium or High impact."
+    },
+    "merged_from": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Set during consolidation: IDs of findings merged into this one."
+    }
+  },
+  "examples": [
+    {
+      "id": "security-modify-all-data",
+      "dimension": "security-identity",
+      "title": "14 active users hold Modify All Data; 3 are administrators",
+      "severity": "Critical",
+      "theme": "Security and Access",
+      "evidence": {
+        "source": "soql",
+        "query_or_command": "SELECT COUNT() FROM PermissionSetAssignment WHERE Assignee.IsActive = true AND PermissionSet.PermissionsModifyAllData = true",
+        "result": "14",
+        "run_at": "2026-01-15T14:02:00Z"
+      },
+      "affected": ["Profile: Sales Manager", "PermissionSet: Data_Fix_Temp"],
+      "recommendation": "Remove Modify All Data from non-admin profiles and the temporary permission set; grant the specific object permissions those users need instead.",
+      "effort": "Low",
+      "impact": { "level": "High", "reason": "Closes a path for any of 11 users to change or delete every record." },
+      "quick_win": true
+    },
+    {
+      "id": "data-quality-fill-rate-opportunity-next-step",
+      "dimension": "data-quality",
+      "title": "NextStep populated on 18% of open Opportunities created in the last 2 years",
+      "severity": "Medium",
+      "theme": "Data Quality",
+      "evidence": {
+        "source": "soql",
+        "query_or_command": "SELECT COUNT() FROM Opportunity WHERE IsClosed = false AND CreatedDate = LAST_N_DAYS:730 AND NextStep != null",
+        "result": "412 of 2,289",
+        "sample_size": 2289
+      },
+      "recommendation": "Show NextStep in the Path key fields for open stages and add it to the pipeline review report.",
+      "effort": "Low",
+      "impact": { "level": "Medium", "reason": "Pipeline reviews rely on this field." }
+    }
+  ]
+}
