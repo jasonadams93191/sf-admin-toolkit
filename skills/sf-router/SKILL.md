@@ -28,6 +28,11 @@ Read this first on any task that touches a Salesforce org, SFDX source, a deploy
 | Known metadata, deploy and data-load traps | sf-metadata-traps |
 | Design review: tier check, Flow vs Apex, naming | sf-best-practices |
 | Apex, LWC and Visualforce security and performance review | sf-security-performance-review |
+| Review an existing flow before activating or handing over | sf-flow-review |
+| Why a user can or cannot see something; permission set audit | sf-access-audit |
+| Write, explain or speed up a SOQL query | sf-soql |
+| What breaks if a field, value, flow or class is changed or deleted | sf-impact-check |
+| Onboard, move or offboard a user | sf-user-lifecycle |
 | Seed realistic test or demo data in a non-production org | sf-test-data-seed |
 | LWC plus Apex controller bundle | sf-lwc-apex-bundle |
 | Org health audit with evidence | sf-org-audit |
