@@ -10,7 +10,7 @@ Read this first on any task that touches a Salesforce org, SFDX source, a deploy
 ## How to route
 
 1. Say the route in one line before working, for example: `Route: sf-fix -> sf-deploy -> sf-verify (target: <alias>, sandbox)`.
-2. If the task reads or writes an org, load **sf-guardrails** first and classify the org.
+2. If the task reads or writes an org, load **sf-guardrails** first and classify the org. If the org runs CaseCloud (objects in the `advpm__` namespace), also load **sf-casecloud**.
 3. Pick the skill from the table below. Chain skills in pipeline order; do not skip validate or verify.
 4. Pick tools from `references/tools.md`. Use the Headless 360 server for org and record work and the local DX server for source, deploy and test work.
 5. Check current Salesforce docs (release notes, the MCP guide tools, or a docs lookup) before answering anything version-, limit- or deprecation-shaped. Do not answer platform questions from memory.
@@ -33,6 +33,7 @@ Read this first on any task that touches a Salesforce org, SFDX source, a deploy
 | Org health audit with evidence | sf-org-audit |
 | Generate or refresh a repo CLAUDE.md from the org | sf-org-context |
 | Hostile-reader review of any deliverable | sf-critic |
+| CaseCloud (advpm__) data model, help-site lookups, integrations, org anti-patterns | sf-casecloud |
 
 ## Pipeline
 

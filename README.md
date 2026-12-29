@@ -1,6 +1,6 @@
 # sf-admin-toolkit
 
-A Claude Code plugin of skills for Salesforce admins and developers. It covers org safety rules, solution design, building SFDX source, validate-first deploys, proving a deploy worked, fixing defects with a reproduction, known metadata traps, security and performance review, test data seeds, LWC plus Apex bundles, org audits and generating a repo `CLAUDE.md` from an org.
+A Claude Code plugin of skills for Salesforce admins and developers. It covers org safety rules, solution design, building SFDX source, validate-first deploys, proving a deploy worked, fixing defects with a reproduction, known metadata traps, security and performance review, test data seeds, LWC plus Apex bundles, org audits and generating a repo `CLAUDE.md` from an org, plus CaseCloud (AdvoLogix) reference for legal orgs.
 
 Private: shared for personal use. Please do not redistribute.
 
@@ -45,6 +45,7 @@ The full map is in `skills/sf-router/references/tools.md`.
 | sf-org-audit | Org health audit with evidence |
 | sf-org-context | Repo CLAUDE.md from the org |
 | sf-critic | Hostile-reader review of any deliverable |
+| sf-casecloud | CaseCloud data model, help-site lookups, integrations and anti-patterns |
 
 Describe the task and Claude picks the skill from its description, or say "use sf-router to plan this change".
 

@@ -114,3 +114,5 @@ Keep recommendations at the design level: what to change and why, with an effort
 | `assets/audit-report-template.md` | Report structure |
 
 Related skills: `sf-guardrails`, `sf-security-performance-review` (deeper code and page-load review), `sf-best-practices`, `sf-metadata-traps`, `sf-org-context`, `sf-critic`.
+
+For a CaseCloud org, add the checks in sf-casecloud `references/anti-patterns.md` as an extra dimension.
