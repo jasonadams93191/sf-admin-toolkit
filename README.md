@@ -46,9 +46,25 @@ The full map is in `skills/sf-router/references/tools.md`.
 | sf-org-context | Repo CLAUDE.md from the org |
 | sf-critic | Hostile-reader review of any deliverable |
 | sf-casecloud | CaseCloud data model, help-site lookups, integrations and anti-patterns |
+| context-check | Type `/sf-admin-toolkit:context-check` to find and fix what fills the context window |
+| coach | Type `/sf-admin-toolkit:coach` for eight hands-on lessons, from prompting to verified deploys |
 | skill-harvest | Reads your own folders, repos and chats to find what you keep doing (any domain) and drafts the skills you need |
 
+`context-check` and `coach` run only when you type them, so they add nothing to other sessions.
+
 Describe the task and Claude picks the skill from its description, or say "use sf-router to plan this change".
+
+## Agent
+
+| Agent | Use it for |
+|---|---|
+| sf-org-reader | Read-only org lookups in a separate context window. It returns a short table and its queries, so large describes stay out of your session |
+
+The agent has no edit or MCP tools, but it does have a shell. Its read-only rule is an instruction, not a technical block, so sign it in only to orgs you are allowed to read.
+
+## Use it in a Claude project
+
+Adding this repository to a project does not load the plugin into cloud threads. Turn the plugin on for your claude.ai account at [claude.ai/customize/plugins](https://claude.ai/customize/plugins), then start a new thread.
 
 ## Notes
 

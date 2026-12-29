@@ -1,6 +1,6 @@
 {
   "name": "sf-admin-toolkit",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Salesforce admin and developer toolkit: org safety rules, design, build, validate-first deploys, post-deploy verification, defect fixing, metadata traps, security and performance review, test data seeds, LWC bundles, org audits and org context.",
   "keywords": ["salesforce", "sfdx", "admin", "deploy"]
 }
