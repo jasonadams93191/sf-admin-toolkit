@@ -15,6 +15,8 @@ In Claude Code:
 
 For a private repo, Claude Code must be able to read it with your GitHub sign-in (`gh auth login`). In the Claude desktop app you can also upload a zip of the plugin folder.
 
+New to Claude Code or to this plugin? Work through the [Claude practice guide](docs/claude-practice-guide.md): prompting, context habits, using the skills and seven exercises.
+
 ## MCP servers it expects
 
 | Server | Needed |
