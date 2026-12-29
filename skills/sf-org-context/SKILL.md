@@ -36,6 +36,8 @@ Regenerating is cheap. When unsure, run it.
 
 Tool names may vary by server version. All steps are read-only; follow `sf-guardrails`.
 
+For a large org, have the `sf-org-reader` agent run steps 2, 3, 5 and 6 and return only the lines that go in the file.
+
 ## Procedure
 
 ### 1. Name the source
@@ -130,6 +132,9 @@ Source org: <alias> (<org Id>, <sandbox/production>), API <version>, generated <
 
 ## Team conventions (maintained by hand)
 Naming rules, branch and PR process, definition of done, deploy path, who to ask.
+
+# Compact instructions
+When compacting, keep the target org and its type, exact API names, decisions made, deploy and validate Ids, and open failures. Drop raw query and describe output.
 ```
 
 Keep the whole file under about 200 lines; long files use up context and weaken adherence. Move path-specific detail into `.claude/rules/` files with `paths` frontmatter so it loads only for matching files.
