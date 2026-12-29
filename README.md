@@ -72,3 +72,11 @@ Adding this repository to a project does not load the plugin into cloud threads.
 
 - MCP tool names change between server versions. The skills name the tool and give the `sf` CLI equivalent.
 - Nothing in these skills deploys to production without a check-only validate and your typed confirmation naming the org.
+
+## Keeping context small
+
+Only skill descriptions load in every session. A `SKILL.md` loads when its skill runs, and a `references/` file loads only when a step needs it. When adding or editing a skill:
+
+- Keep the description to one sentence on what it does plus the phrases that should trigger it, about 300 characters at most.
+- Keep rules that always apply in `SKILL.md`, safety gates above all. Move steps that only some tasks need to `references/`, and say in `SKILL.md` exactly when to read them.
+- Check the cost of the installed plugin with `claude plugin details sf-admin-toolkit@sf-admin-toolkit`.

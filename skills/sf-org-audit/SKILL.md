@@ -1,9 +1,9 @@
 ---
 name: sf-org-audit
-description: Run a read-only, evidence-based health audit of a Salesforce org across security, sharing, data model, data quality, automation, code, limits, UI and technical debt, and produce a findings report with severity, the query behind each finding, and recommendations. Use for "audit this org", "org health check", "what's wrong with this org", "technical debt review", "security posture check", or before taking over an org.
+description: Read-only health audit of a Salesforce org with severity and evidence for each finding. Use for "audit this org", "org health check", "what's wrong with this org", "technical debt review", "security posture check", or before taking over an org.
 ---
 
-> Tools: see the MCP tool map in sf-router (`references/tools.md`). Headless 360 is the main path for org and record work; the local DX server and the CLI handle retrieve, deploy and tests.
+> Tools: MCP and CLI map in sf-router `references/tools.md`.
 
 # Salesforce org audit
 

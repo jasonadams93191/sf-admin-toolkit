@@ -1,9 +1,9 @@
 ---
 name: sf-fix
-description: Fix a reported Salesforce defect with proof - reproduce it first and capture evidence, find the root cause, write a failing test, fix, redeploy, re-run the exact same reproduction, and sweep callers and regressions before anyone says "fixed". Use for "fix this bug", "X is broken", "this isn't working", "troubleshoot", or before telling users an issue is resolved.
+description: 'Fix a reported Salesforce defect with proof: reproduce, find the root cause, fix, re-run the same reproduction. Use for "fix this bug", "X is broken", "this isn''t working", "troubleshoot", or before telling users an issue is resolved.'
 ---
 
-> Tools: see the MCP tool map in sf-router (`references/tools.md`). Headless 360 is the main path for org and record work; the local DX server and the CLI handle retrieve, deploy and tests.
+> Tools: MCP and CLI map in sf-router `references/tools.md`.
 
 # Salesforce defect fix
 

@@ -1,9 +1,9 @@
 ---
 name: sf-lwc-apex-bundle
-description: Build and ship a paired Lightning Web Component and Apex controller as one deployable bundle, with one composite SOQL per controller method, DTO-shaped responses, Apex and Jest tests, a permission set and handoff notes. Use for "build an LWC", "LWC with an Apex controller", "record page component", "package these components", "bundle this up for the admin".
+description: Build and ship a Lightning Web Component with its Apex controller, tests, permission set and handoff notes. Use for "build an LWC", "LWC with an Apex controller", "record page component", "package these components".
 ---
 
-> Tools: see the MCP tool map in sf-router (`references/tools.md`). Headless 360 is the main path for org and record work; the local DX server and the CLI handle retrieve, deploy and tests.
+> Tools: MCP and CLI map in sf-router `references/tools.md`.
 
 # LWC and Apex bundle
 

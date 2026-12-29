@@ -1,6 +1,6 @@
 ---
 name: sf-router
-description: Start here for any multi-step Salesforce admin or developer task (design, build, deploy, verify, fix, audit, seed data, LWC work). Picks the right skill and MCP tool, states the route in one line, and applies the safety rules from sf-guardrails before anything touches an org.
+description: Start here for any multi-step Salesforce admin or developer task. Picks the skill and MCP tool, states the route in one line, and applies sf-guardrails before anything touches an org.
 ---
 
 # Salesforce task router

@@ -1,9 +1,9 @@
 ---
 name: sf-security-performance-review
-description: Security and performance review of Salesforce Apex, triggers, LWC and Visualforce (including guest and Experience Cloud surfaces) — CRUD/FLS, sharing, USER_MODE and stripInaccessible, SOQL injection, guest exposure, governor limits, query shape and Lightning page-load architecture — backed by Code Analyzer and ApexGuru scans. Run on request for "security review", "check FLS/CRUD", "is this performant", "page load", "review this Apex/LWC", "production ready".
+description: Security and performance review of Apex, triggers, LWC and Visualforce, including guest and Experience Cloud surfaces. Use on request for "security review", "check FLS/CRUD", "is this performant", "page load", "review this Apex/LWC", "production ready".
 ---
 
-> Tools: see the MCP tool map in sf-router (`references/tools.md`). Headless 360 is the main path for org and record work; the local DX server and the CLI handle retrieve, deploy and tests.
+> Tools: MCP and CLI map in sf-router `references/tools.md`.
 
 # Salesforce security and performance review
 
@@ -73,37 +73,13 @@ Flag: SOQL or DML in loops; queries with no `WHERE` and no `LIMIT`; unbounded `M
 
 Run per class. `getGlobalDescribe` is critical; unbounded SOQL is major. Known false positive: "unused field" inside a semi-join (`WHERE Id IN (SELECT Parent__c FROM ...)`); the subquery field is the filter. Note and dismiss it.
 
-### E — LWC page-load architecture
+### E and F — LWC page load and security
 
-Apex round-trips and render churn dominate Lightning page paint time. Check, and list each as run or skipped with a reason:
-
-- **Single-call hydration.** One wire or imperative call returning a composed DTO beats one call per section.
-- **`@wire` with `cacheable=true`** for reads so Lightning Data Service caching serves repeat views.
-- **Light lifecycle hooks.** No Apex calls in `renderedCallback`; keep it idempotent; keep `connectedCallback` cheap.
-- **Lazy render.** Tabs and accordions render content only when active (`lwc:if`).
-- **No reactive churn.** Do not rebuild large arrays in getters; decorate data once in the setter or wire handler.
-- **Base components** (`lightning-record-picker`, `lightning-record-edit-form`, `lightning-datatable`) over hand-rolled ones; they enforce FLS and render efficiently.
-- **Debounce** type-ahead input before calling Apex.
-- No `console` statements in shipped code; no `localStorage` for state that should be reactive.
-- `refreshApex` only refreshes Apex wires; UI API wires need `notifyRecordUpdateAvailable` or a refreshable Apex source.
-
-### F — LWC security
-
-- Client-supplied filter values are bound variables in Apex, never concatenated into SOQL. Validate sort fields and object names against an allow list.
-- No secrets in JavaScript. No `lwc:dom="manual"` + `innerHTML` with unsanitised input.
-- Data returned to the component matches the user's FLS unless a documented exception applies.
-- External scripts and styles load from static resources; third-party hosts must be in CSP Trusted Sites. Check Lightning Web Security behaviour with `guide_lws_security`.
+When the change touches an LWC, read `references/lwc-passes.md` and run both passes. Skipping them on an LWC change is a gap in the ledger, not a pass.
 
 ### G — Visualforce, Sites and guest users
 
-Runs whenever the change touches a Visualforce page, a public Site, an Experience Cloud page, or any controller a guest can reach.
-
-- **Reach.** List every method a guest can call (`controller`, `extensions`, `@RemoteAction`, `@AuraEnabled` in a guest-accessible component). All are in scope, not just the edited one.
-- **Guest profile.** Guest users should have minimal object access; guest record access comes from guest sharing rules, not from `without sharing`.
-- **`without sharing` on a guest path** needs a header justification; then the query must be bound to a token or link and filtered on expiry, with `LIMIT 1` where one record is expected. Unjustified is major.
-- **Tokens.** Generated with `Crypto.generateAesKey` / `Crypto.getRandomLong` encoded with `EncodingUtil`, never a record Id or timestamp; expiring; single-use where possible. State what data the token returns. Unchecked token strength is a gap, not a pass.
-- **Output encoding.** `{!HTMLENCODE()}`, `JSENCODE`, `URLENCODE` in Visualforce; no `escape="false"` on user data.
-- **CSRF and redirects.** No state-changing GET; no open redirects from a `retURL` parameter.
+When the change touches a Visualforce page, a public Site, an Experience Cloud page, or any controller a guest can reach, read `references/visualforce-guest-pass.md` and run the pass. Every guest-reachable method is in scope, not just the edited one.
 
 ### H — Access metadata
 

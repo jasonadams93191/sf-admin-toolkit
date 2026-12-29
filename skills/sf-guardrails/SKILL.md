@@ -1,9 +1,9 @@
 ---
 name: sf-guardrails
-description: Safety rules to read before acting on any Salesforce org - org classification, production gates, record-data safety, the silent-failure catalog and read-before-write habits. Use before any deploy, retrieve-and-redeploy, data load, anonymous Apex or permission change, and whenever someone says "is this org safe", "which org is this", "can I run this in prod".
+description: 'Safety rules to read before acting on any Salesforce org: org classification, production gates, record-data safety, silent failures. Use before any deploy, retrieve-and-redeploy, data load, anonymous Apex or permission change, and for "which org is this", "is this org safe", "can I run this in prod".'
 ---
 
-> Tools: see the MCP tool map in sf-router (`references/tools.md`). Headless 360 is the main path for org and record work; the local DX server and the CLI handle retrieve, deploy and tests.
+> Tools: MCP and CLI map in sf-router `references/tools.md`.
 
 # Salesforce guardrails
 
@@ -64,6 +64,8 @@ These apply to production, Developer Edition orgs other people use, and any copy
 | Report on evidence | Nothing is "deployed" until the deploy Id reads `Succeeded`; nothing is "done" until it is verified (sf-verify) |
 | One org at a time | Never loop a deploy or data script across several orgs |
 
+Whichever tool runs the deploy, production still goes validate-first with a named test list and a typed confirmation.
+
 Sandbox and scratch orgs: proceed without a confirmation prompt, except for destructive changes and copy sandboxes.
 
 Never write credentials, tokens or secrets into generated source, scripts, logs or commits.
@@ -121,18 +123,6 @@ Salesforce ships three releases a year. Verify version-, API-, limit-, pricing- 
 ## 8. Document metadata
 
 Give every custom field, object, flow, validation rule, permission set and record type a description that says why it exists and what depends on it, not a restatement of the label. Validation rules get an end-user-readable error message. Keep descriptions within the 255-character limits that apply to several types.
-
-## Tools
-
-The Salesforce DX MCP server (`@salesforce/mcp`) and the `sf` CLI both work; tool names vary by server version.
-
-| Need | MCP tool | CLI |
-|---|---|---|
-| Classify | `list_all_orgs`, then `run_soql_query` on `Organization` | `sf org list --json` |
-| Resolve user | `get_username` | `sf org display --target-org <alias>` (connection only) |
-| Tooling query | `run_soql_query` with the Tooling API option | `sf data query --use-tooling-api` |
-
-Whichever tool runs the deploy, production still goes validate-first with a named test list and a typed confirmation.
 
 ## Related skills
 

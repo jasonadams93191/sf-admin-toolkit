@@ -1,9 +1,9 @@
 ---
 name: sf-verify
-description: Prove a Salesforce deploy actually worked against the live org - field existence via Tooling API, FLS as a granted-field list diffed against intent, class and tab access, active flow version, live picklist values, behaviour as a non-admin user, regression sweep and drift - and write one dated report per run. Use after any deploy, or for "verify the deploy", "did it land", "why can't users see the field", "check FLS".
+description: 'Prove a Salesforce deploy worked in the live org: fields, FLS, class and tab access, active flow version, behaviour as a non-admin. Use after any deploy, or for "did it land", "why can''t users see the field", "check FLS".'
 ---
 
-> Tools: see the MCP tool map in sf-router (`references/tools.md`). Headless 360 is the main path for org and record work; the local DX server and the CLI handle retrieve, deploy and tests.
+> Tools: MCP and CLI map in sf-router `references/tools.md`.
 
 # Salesforce verify
 
@@ -133,37 +133,7 @@ Run as the consuming role. Set `RecordTypeId` explicitly on test records. Use in
 
 Write one dated report per verification run, e.g. `verification/<alias>-<YYYY-MM-DD-HHmm>.md`. A re-run after a fix writes a new report; never leave a summary that later sections contradict.
 
-```
-Verification - <alias> (<type>) - <YYYY-MM-DD hh:mm TZ>
-Manifest: <path>   Deploy: 0Af...   Commit: <sha>   Counts as of: hh:mm
-PASS 24   FAIL 2   WARN 1   LIMIT 1   SKIP 1
-
-CRITICAL
-  x fls_set  My_Object__c.Sensitive_Field__c  no FLS on My_Perm_Set
-FAILURES
-  x flow_active_version  My_Flow  active v3, this deploy created v4
-  x class_access  My_Perm_Set  2 of 3 controllers; missing MyController
-WARNINGS
-  ! fls_set  granted, not in manifest: My_Object__c.Old_Note__c
-LIMITS
-  ~ <assertion>  <what could not be shown and what would show it>
-DRIFT / REPO DRIFT
-  ! ApexClass MyHelper  in org, not in repo
-SKIPPED                       To close it
-  - behaviour (req 3)         needs a test user on the Support profile
-NOT TESTED
-  - <variants not run>
-```
-
-| Verdict | Meaning |
-|---|---|
-| PASS | Asserted against the live org and held |
-| FAIL | Asserted and did not hold |
-| WARN | Held, with a risk worth a decision |
-| LIMIT | Platform or tooling could not show it; say what would |
-| SKIP | Not run; give the reason and what closes it. Not a pass |
-| owed | Waiting on the first real event. Not a pass |
-| pre-existing | Qualifier on a FAIL or WARN that predates the change, with evidence |
+Read `references/report-template.md` for the layout and the verdict meanings (PASS, FAIL, WARN, LIMIT, SKIP, owed, pre-existing) before writing the report. SKIP and owed are not a pass.
 
 Stamp counts with the time read; re-run a sample before publishing if others are writing to the org. After a fix deploy, re-run every assertion it touches, including assignments (a regenerated set can drop them).
 

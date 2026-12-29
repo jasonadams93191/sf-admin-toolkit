@@ -1,9 +1,9 @@
 ---
 name: sf-test-data-seed
-description: Build idempotent Apex seed scripts that fill a sandbox, scratch or developer org with realistic sample data so dashboards, reports, list views and demos populate, plus a matching cleanup script. Use for "seed the org", "populate the dashboard", "make the demo look real", "UAT seed", "demo data", "fill the empty report", or "clean up the seed data".
+description: Idempotent Apex scripts that seed a non-production org with realistic sample data, plus cleanup. Use for "seed the org", "populate the dashboard", "make the demo look real", "UAT seed", "demo data", "fill the empty report", "clean up the seed data".
 ---
 
-> Tools: see the MCP tool map in sf-router (`references/tools.md`). Headless 360 is the main path for org and record work; the local DX server and the CLI handle retrieve, deploy and tests.
+> Tools: MCP and CLI map in sf-router `references/tools.md`.
 
 # Test data seed
 

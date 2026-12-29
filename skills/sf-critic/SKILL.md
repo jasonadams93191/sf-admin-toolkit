@@ -1,9 +1,9 @@
 ---
 name: sf-critic
-description: Review a Salesforce deliverable as a skeptical reader would (a solution design, deployment runbook, release notes, estimate, audit report, user story set or handoff) and return ranked objections and a verdict, never rewritten content. Use for "critique this", "tear this apart", "red-team this design", "what will they push back on", "pre-mortem this", or before anything goes to stakeholders, a change board or another team.
+description: 'Skeptical-reader review of a Salesforce deliverable (design, runbook, release notes, estimate, audit report, handoff): ranked objections and a verdict. Use for "critique this", "tear this apart", "red-team this design", "pre-mortem this", or before it goes to stakeholders.'
 ---
 
-> Tools: see the MCP tool map in sf-router (`references/tools.md`). Headless 360 is the main path for org and record work; the local DX server and the CLI handle retrieve, deploy and tests.
+> Tools: MCP and CLI map in sf-router `references/tools.md`.
 
 # Critic
 

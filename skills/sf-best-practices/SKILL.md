@@ -1,9 +1,9 @@
 ---
 name: sf-best-practices
-description: Salesforce design review — solution-tier check (platform native, Salesforce native, AppExchange, custom), Flow vs Apex choice, data model, security, UI and naming conventions, with a review checklist. Use for "review this design", "is this best practice", "Flow or Apex", "should this be custom", "check the build plan", "naming convention for", or when reviewing a spec, build plan or flow design.
+description: 'Salesforce design review: native vs AppExchange vs custom, Flow vs Apex, data model, naming. Use for "review this design", "is this best practice", "Flow or Apex", "should this be custom", "check the build plan", "naming convention for".'
 ---
 
-> Tools: see the MCP tool map in sf-router (`references/tools.md`). Headless 360 is the main path for org and record work; the local DX server and the CLI handle retrieve, deploy and tests.
+> Tools: MCP and CLI map in sf-router `references/tools.md`.
 
 # Salesforce best practices review
 

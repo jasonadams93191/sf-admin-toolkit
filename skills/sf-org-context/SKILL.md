@@ -1,9 +1,9 @@
 ---
 name: sf-org-context
-description: Generate or refresh a Salesforce project's CLAUDE.md by introspecting the connected org, so every factual claim names the command or query that produced it. Use for "generate the org context", "build a CLAUDE.md for this org", "document this org", "the context file is stale", at project setup, after a sandbox refresh, or after a package install or upgrade.
+description: Generate or refresh a Salesforce project's CLAUDE.md from the connected org. Use for "generate the org context", "document this org", "the context file is stale", at project setup, or after a sandbox refresh or package upgrade.
 ---
 
-> Tools: see the MCP tool map in sf-router (`references/tools.md`). Headless 360 is the main path for org and record work; the local DX server and the CLI handle retrieve, deploy and tests.
+> Tools: MCP and CLI map in sf-router `references/tools.md`.
 
 # Org context file
 
