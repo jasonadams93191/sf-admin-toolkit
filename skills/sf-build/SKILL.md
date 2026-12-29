@@ -1,9 +1,9 @@
 ---
 name: sf-build
-description: Generate SFDX metadata source (objects, fields, record types, layouts, Lightning pages, flows, permission sets, sharing) from an approved solution-spec.yaml, using retrieve-transform-redeploy for anything that already exists in the org. Use for "build the spec", "generate the metadata", "turn the spec into source", "build it out", or after sf-design is approved.
+description: Generate SFDX metadata source (objects, fields, layouts, pages, flows, permission sets, sharing) from an approved solution-spec.yaml. Use for "build the spec", "generate the metadata", "build it out".
 ---
 
-> Tools: see the MCP tool map in sf-router (`references/tools.md`). Headless 360 is the main path for org and record work; the local DX server and the CLI handle retrieve, deploy and tests.
+> Tools: MCP and CLI map in sf-router `references/tools.md`.
 
 # Build SFDX source from an approved spec
 
@@ -49,7 +49,7 @@ Rules that follow from this:
 
 **Managed-package components.** Never rename, delete or modify a packaged field or object. Extend with your own fields. Edit only subscriber-editable parts (layouts, picklist values on unrestricted fields, record-type assignments) via retrieve-transform.
 
-**Ported components** (from another org): check every picklist literal, record type, field and entry point they read against the target org's describe before validating. A value that exists only in the source org is a build error. For dependency closure, query `MetadataComponentDependency` (Tooling API) from each component's own Id (`MetadataComponentId = '<Id>'`) and repeat for each returned component; it does not cover reports and is limited to 2,000 rows per query.
+**Ported components** (from another org): read `references/ported-components.md` first. A picklist value, record type or field that exists only in the source org is a build error.
 
 ### 3. Generate in dependency order
 
@@ -102,20 +102,11 @@ Every `sensitive: true` field and every field the code reads or writes appears i
 
 ### 6. Tests and logic moved between tools
 
-- Test factories read the active validation rules on each object they write and satisfy them.
-- A rule that keys on a picklist value sets that picklist explicitly in every fixture; read the field's default first.
-- Tests of USER_MODE code run inside `System.runAs` as a user built like real users (licence, permission sets).
-- Assert messages are literals or `String.valueOf(...)`; a null message throws.
-- No Id literals in tests or comments; build fake Ids from `getKeyPrefix()` at runtime.
-- When logic moves from a record-triggered flow to Apex, write an equivalence table first: running context (flows run in system context), every bypass, each formula function vs its Apex counterpart (`ADDMONTHS` keeps month ends, `Date.addMonths` does not; `DATEVALUE` of a datetime is the GMT day), order of execution. One test per row.
-- A change that inserts into an object with a unique key lists every other writer of that key, one test each.
-- Test every callout branch with a mock that records which endpoint was called.
-
-See `sf-test-data-seed` for seeding data and `sf-metadata-traps` for compile traps that static analysis misses.
+Read `references/tests-and-logic-moves.md` before writing Apex tests, moving logic from a flow to Apex, or inserting into an object with a unique key. See `sf-test-data-seed` for seeding data and `sf-metadata-traps` for compile traps that static analysis misses.
 
 ### 7. Parallel builders (large specs)
 
-When several subagents build slices: the lead writes a contract first (write path per builder, base retrieve and its time, names registry, one owner per shared component such as a permission set or page). Builders never invent names, never commit or deploy, and deliver overlays against the retrieved base rather than whole shared files. The lead assembles one tree and validates each slice check-only before combining.
+Before splitting a build across subagents, read `references/parallel-builders.md`. Builders never invent names, commit or deploy.
 
 ### 8. Report
 

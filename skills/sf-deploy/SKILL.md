@@ -1,9 +1,9 @@
 ---
 name: sf-deploy
-description: Validate and deploy Salesforce metadata safely - classify the org, stop on destructive changes, validate first with RunSpecifiedTests, quick deploy, activate flows correctly, complete the visibility chain, and write a deployment manifest; also governs bulk data changes. Use for "deploy this", "push to prod", "validate", "quick deploy", "activate the flow", "backfill these records".
+description: Validate and deploy Salesforce metadata safely, including destructive changes, flow activation and bulk data changes. Use for "deploy this", "push to prod", "validate", "quick deploy", "activate the flow", "backfill these records".
 ---
 
-> Tools: see the MCP tool map in sf-router (`references/tools.md`). Headless 360 is the main path for org and record work; the local DX server and the CLI handle retrieve, deploy and tests.
+> Tools: MCP and CLI map in sf-router `references/tools.md`.
 
 # Salesforce deploy
 
@@ -166,15 +166,7 @@ After a day of production deploys, run the full local test suite once as a test 
 
 ## 9. Bulk data changes
 
-Backfills, re-saves and data fixes over more than a handful of records:
-
-1. Deploy the logic first so new records stay correct.
-2. Dry run: the same script with DML disabled and the same WHERE clause, reporting records in scope, held back (with reason) and expected changes.
-3. Write proof, held and undo files (Ids plus prior values of every field the script, or automation it fires, can change). Keep sensitive values out.
-4. Production or copy sandbox: typed confirmation naming org, object, filter and dry-run count.
-5. Run one proof record, then the rest. Use `--json`, check `result.success`.
-6. Re-query and compare with the dry run. Roll-ups onto shared parents: group by parent with a savepoint per group.
-7. Record counts and files in the manifest.
+Before any backfill, re-save or data fix over more than a handful of records, read `references/data-changes.md` and follow it: logic first, dry run, undo file, one proof record, re-query. In production or a copy sandbox it needs its own typed confirmation naming org, object, filter and dry-run count.
 
 ## Hard rules
 

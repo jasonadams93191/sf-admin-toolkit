@@ -1,6 +1,6 @@
 ---
 name: skill-harvest
-description: Mine the user's own work (folders, repos, documents, notes, past chats and projects, connected tools) for recurring workflows, repeated questions, gotchas, corrections and tool lessons in any domain, then deliver a ranked register of skill opportunities, suggested edits to existing skills and draft SKILL.md files for new ones. Read-only; drafts are proposals the user reviews and adds. Use for "what skills do I need", "harvest my workflows", "find what I keep repeating", "improve my skills", "audit my skills", "turn this into a skill", "what should I automate".
+description: Mine the user's own work (folders, repos, notes, chats, tools; any domain) for repeated workflows and mistakes, then rank and draft new skills and edits to existing ones. Use for "what skills do I need", "find what I keep repeating", "improve my skills", "turn this into a skill", "what should I automate".
 ---
 
 > Works across any domain, not only Salesforce. For Salesforce findings, point edits at the matching sf-* skill.
@@ -134,24 +134,11 @@ End with a short summary in chat: the top 5 rows, how many edits and drafts, wha
 
 ## Drafting rules for a new SKILL.md
 
-- Frontmatter: `name` (lowercase, hyphens, matches the folder) and `description`. The description says what the skill does and when to use it, with 4-8 trigger phrases in the user's own words from the evidence.
-- Body: a one-line purpose, a "When to use" section, inputs, then numbered steps in the imperative ("Open the report", not "The report should be opened").
-- Keep it short: most skills fit in 2-6 KB. Move long reference tables to `references/` and point to them.
-- Put the checks that catch the mistakes found in the evidence directly in the steps where they happen.
-- Name the tools the steps use and what to do when a tool is missing.
-- No sensitive data: placeholders and fictional examples only (Privacy, above).
-- Mark every claim you could not verify as "verify before use".
-- Tell the user how to add it: in the Claude app, Customize > Skills and upload the folder as a zip (or save it through a skill-creation flow); in Claude Code, copy the folder into a skills folder (`~/.claude/skills/` or the project's `.claude/skills/`), or into this plugin's `skills/` if they maintain it.
+Read `references/drafting-rules.md` before writing a draft. No sensitive data in a draft: placeholders and fictional examples only.
 
 ## Incremental mode
 
-For repeat runs ("run it again", weekly, monthly):
-
-1. Read the previous `register.md` and `00_log.md` in the output folder. If none exists, run a full harvest.
-2. Read only what changed since the last run date: new or modified files, new chats, new connector items. Use dates and listings to find them.
-3. Update counts on existing rows, add new rows, and mark rows whose problem has stopped appearing.
-4. Re-check any draft or edit the user has since installed: did the pattern stop? Note it as working or still recurring.
-5. Write a dated register (`register-<YYYY-MM-DD>.md`) and a short "what changed" list; never overwrite the previous one.
+For repeat runs ("run it again", weekly, monthly), read `references/incremental-mode.md`. Never overwrite the previous register.
 
 ## Guardrails
 

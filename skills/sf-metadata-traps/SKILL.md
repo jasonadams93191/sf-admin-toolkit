@@ -1,9 +1,9 @@
 ---
 name: sf-metadata-traps
-description: Lookup table of Salesforce metadata, deploy and data-load traps that fail silently or pass validation and then break in front of users — flows, Lightning pages and App Builder, reports and dashboards, custom metadata and roll-ups, permissions and FLS, platform events and integrations, deploy mechanics and Apex compile traps, bulk data loads, LWC. Use before building, deploying or loading data, or when "the deploy succeeded but nothing changed".
+description: 'Lookup of Salesforce traps that pass validation or fail silently: flows, Lightning pages, reports, custom metadata, permissions, platform events, deploys, Apex compile, data loads, LWC. Use before building, deploying or loading data, or when "the deploy succeeded but nothing changed".'
 ---
 
-> Tools: see the MCP tool map in sf-router (`references/tools.md`). Headless 360 is the main path for org and record work; the local DX server and the CLI handle retrieve, deploy and tests.
+> Tools: MCP and CLI map in sf-router `references/tools.md`.
 
 # Salesforce metadata, deploy and data-load traps
 
@@ -44,7 +44,3 @@ Behaviour can change between releases and API versions. Treat each row as "check
 ## Adding a trap
 
 When you hit a trap that is not listed, add a row to the matching reference file: the trap (specific condition), what happens (the symptom, including what did not fail), and the rule (what to do instead, with the query or command that proves it). Keep it general Salesforce behaviour; leave out org names, record data and people.
-
-## Tools
-
-The Salesforce DX MCP server (`@salesforce/mcp`) covers most checks here: `run_soql_query` (add Tooling queries where supported), `retrieve_metadata`, `deploy_metadata`, `run_apex_test`, `run_code_analyzer`. The `sf` CLI equivalents are `sf data query [--use-tooling-api]`, `sf project retrieve start`, `sf project deploy validate|start|quick`, `sf apex run test`. Tool names may vary by server version.
